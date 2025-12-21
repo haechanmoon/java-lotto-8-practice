@@ -118,3 +118,4 @@
 * **`OutputView` (출력):** `LottoGame`으로부터 계산이 끝난 데이터(`List<Lotto>`, `Map<LottoRank, Integer>`, `double yield`)를 받아,
   요구사항의 형식에 맞게 출력하는 책임만 담당했습니다. `Enum`과 `String.format`을 활용해 통계 출력을 구현했습니다.
 * **`Messages` (상수):** 2주차와 동일하게, 모든 `static final` 문자열 상수를 관리하여 매직 스트링을 제거하고 유지보수성을 높였습니다.
+collection입니다.
