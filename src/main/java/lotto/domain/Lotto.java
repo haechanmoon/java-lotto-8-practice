@@ -1,5 +1,7 @@
 package lotto.domain;
 
+import java.util.ArrayList;
+import java.util.Collections;
 import java.util.HashSet;
 import java.util.List;
 import lotto.utils.Messages;
@@ -16,7 +18,13 @@ public class Lotto {
         validateSize(numbers);
         validateDuplicate(numbers);
         validateNumberRange(numbers);
-        this.numbers = numbers;
+        this.numbers = sorted(numbers);
+    }
+
+    private List<Integer> sorted(List<Integer> numbers) {
+        List<Integer> sortedNumbers = new ArrayList<>(numbers);
+        Collections.sort(sortedNumbers);
+        return sortedNumbers;
     }
 
     private void validateSize(List<Integer> numbers) {
@@ -44,7 +52,21 @@ public class Lotto {
     }
 
     public List<Integer> getNumbers() {
-        return numbers;
+        return Collections.unmodifiableList(numbers);
+    }
+
+    public boolean contains(int number) {
+        return numbers.contains(number);
+    }
+
+    public int countMatch(WinningNumbers winningNumbers) {
+        int count = 0;
+        for (Integer number : numbers) {
+            if (winningNumbers.contains(number)) {
+                count++;
+            }
+        }
+        return count;
     }
 
 }

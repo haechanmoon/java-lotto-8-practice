@@ -16,7 +16,6 @@ public class OutputView {
         System.out.println(count + Messages.PRINT_LOTTO_COUNT);
     }
 
-
     public static void printWinningNumber() {
         System.out.println(Messages.PRINT_WINNING_NUMBERS);
     }
@@ -52,5 +51,9 @@ public class OutputView {
 
     public static void printReturnRate(double returnRate) {
         System.out.printf("총 수익률은 %.1f%%입니다.\n", returnRate);
+    }
+
+    public static void printErrorMessage(String message) {
+        System.out.println(message);
     }
 }

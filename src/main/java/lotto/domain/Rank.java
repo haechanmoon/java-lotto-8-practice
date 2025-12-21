@@ -2,7 +2,6 @@ package lotto.domain;
 
 public enum Rank {
 
-
     MISS(0, false, 0),
     FIFTH(3, false, 5000),
     FOURTH(4, false, 50000),
@@ -20,24 +19,17 @@ public enum Rank {
         this.winningMoney = winningMoney;
     }
 
-    private boolean match(int countOfMatch, boolean matchBonus) {
-        if (this.countOfMatch != countOfMatch) {
-            return false;
-        }
-        if (countOfMatch != 5) {
-            return true;
-        }
-        return this.matchBonus == matchBonus;
-    }
-
-
     public static Rank valueOf(int matchCount, boolean matchBonus) {
         if (matchCount < 3) {
             return MISS;
         }
 
-        for (Rank rank : values()) {
-            if (rank.match(matchCount, matchBonus)) {
+        if (matchCount == 5 && matchBonus) {
+            return SECOND;
+        }
+
+        for (Rank rank : Rank.values()) {
+            if (rank.countOfMatch == matchCount && rank != SECOND) {
                 return rank;
             }
         }

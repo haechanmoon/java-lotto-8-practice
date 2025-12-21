@@ -44,7 +44,7 @@ public class LottoGame {
                 OutputView.printInputMoney();
                 return InputView.getInputMoney();
             } catch (IllegalArgumentException e) {
-                System.out.println(e.getMessage());
+                OutputView.printErrorMessage(e.getMessage());
             }
         }
     }
@@ -56,7 +56,7 @@ public class LottoGame {
                 String input = InputView.getWinningNumbers();
                 return service.splitWinningNumbers(input);
             } catch (IllegalArgumentException e) {
-                System.out.println(e.getMessage());
+                OutputView.printErrorMessage(e.getMessage());
             }
         }
     }
@@ -69,7 +69,7 @@ public class LottoGame {
                 Validator.validateBonusNumber(winNum, bonusNumber);
                 return bonusNumber;
             } catch (IllegalArgumentException e) {
-                System.out.println(e.getMessage());
+                OutputView.printErrorMessage(e.getMessage());
             }
         }
     }

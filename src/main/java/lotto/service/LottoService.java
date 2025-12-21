@@ -47,22 +47,12 @@ public class LottoService {
         }
 
         for (Lotto lotto : lottos.getLottos()) {
-            int matchCount = countMatchingNumbers(lotto, winningNumbers);
-            boolean matchBonus = lotto.getNumbers().contains(bonusNumber);
+            int matchCount = lotto.countMatch(winningNumbers);
+            boolean matchBonus = lotto.contains(bonusNumber);
             Rank rank = Rank.valueOf(matchCount, matchBonus);
             result.put(rank, result.get(rank) + 1);
         }
         return result;
-    }
-
-    private int countMatchingNumbers(Lotto lotto, WinningNumbers winningNumbers) {
-        int count = 0;
-        for (Integer number : lotto.getNumbers()) {
-            if (winningNumbers.contains(number)) {
-                count++;
-            }
-        }
-        return count;
     }
 
     public double calculateReturnRate(Map<Rank, Integer> result, int inputMoney) {
