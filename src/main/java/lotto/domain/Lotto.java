@@ -1,5 +1,6 @@
 package lotto.domain;
 
+import java.util.HashSet;
 import java.util.List;
 
 public class Lotto {
@@ -7,6 +8,7 @@ public class Lotto {
 
     public Lotto(List<Integer> numbers) {
         validateSize(numbers);
+        validateDuplicate(numbers);
         this.numbers = numbers;
     }
 
@@ -16,10 +18,17 @@ public class Lotto {
         }
     }
 
-    public int containsWinning(List<Integer> numbers) {
+    private void validateDuplicate(List<Integer> numbers) {
+        HashSet<Integer> lottoNumbers = new HashSet<>(numbers);
+        if (lottoNumbers.size() != numbers.size()) {
+            throw new IllegalArgumentException("[ERROR] 로또 번호는 중복될 수 없습니다.");
+        }
+    }
+
+    public int containsWinning(WinningNumbers winNum) {
         int count = 0;
         for (Integer num : numbers) {
-            if (this.numbers.contains(num)) {
+            if (winNum.containNum(num)) {
                 count++;
             }
         }
