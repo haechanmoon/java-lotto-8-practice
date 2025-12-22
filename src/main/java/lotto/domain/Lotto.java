@@ -16,4 +16,18 @@ public class Lotto {
         }
     }
 
+    public int containsWinning(List<Integer> numbers) {
+        int count = 0;
+        for (Integer num : numbers) {
+            if (this.numbers.contains(num)) {
+                count++;
+            }
+        }
+        return count;
+    }
+
+    public boolean containsBonus(int bonus) {
+        return this.numbers.contains(bonus);
+    }
+
 }

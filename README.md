@@ -5,7 +5,7 @@
 ## 기능 구현 List
 
 - [x] 6개의 랜덤 숫자 담은 `Lotto`생성
-- [ ] 당첨번호와 비교가능한 `contains()`메서드 생성
+- [x] 당첨번호와 비교가능한 `contains()`메서드 생성
 - [ ] 로또번호들 오름차순 출력하는 `toString()`생성
 - [ ] `Lotto`들 생성하는 `LottoMachine`생성
 - [ ] 당첨번호,보너스 번호 관리 `WinningNumbers` 생성
