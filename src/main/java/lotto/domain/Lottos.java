@@ -2,11 +2,11 @@ package lotto.domain;
 
 import java.util.List;
 
-public class LottoMachine {
+public class Lottos {
 
     private final List<Lotto> lottos;
 
-    public LottoMachine(List<Lotto> lottos) {
+    public Lottos(List<Lotto> lottos) {
         this.lottos = lottos;
     }
 
