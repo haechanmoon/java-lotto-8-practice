@@ -2,7 +2,6 @@ package lotto.service;
 
 import camp.nextstep.edu.missionutils.Randoms;
 import java.util.ArrayList;
-import java.util.EnumMap;
 import java.util.List;
 import java.util.Map;
 import lotto.domain.Lotto;
@@ -40,19 +39,8 @@ public class LottoService {
         return new WinningNumbers(winningIntNumbers);
     }
 
-    public Map<Rank, Integer> calculateResult(Lottos lottos, WinningNumbers winningNumbers, int bonusNumber) {
-        Map<Rank, Integer> result = new EnumMap<>(Rank.class);
-        for (Rank rank : Rank.values()) {
-            result.put(rank, 0);
-        }
-
-        for (Lotto lotto : lottos.getLottos()) {
-            int matchCount = lotto.countMatch(winningNumbers);
-            boolean matchBonus = lotto.contains(bonusNumber);
-            Rank rank = Rank.valueOf(matchCount, matchBonus);
-            result.put(rank, result.get(rank) + 1);
-        }
-        return result;
+    public Map<Rank, Integer> calculateResult(Lottos lottos, WinningNumbers winNum, int bonus) {
+        return lottos.calculateResult(winNum, bonus);
     }
 
     public double calculateReturnRate(Map<Rank, Integer> result, int inputMoney) {

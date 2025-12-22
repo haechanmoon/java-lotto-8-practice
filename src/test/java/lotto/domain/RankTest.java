@@ -27,5 +27,4 @@ class RankTest {
         assertThat(result).isEqualTo(expectedRank);
     }
 
-
 }

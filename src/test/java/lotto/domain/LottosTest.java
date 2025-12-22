@@ -20,7 +20,10 @@ class LottosTest {
         Lottos lottos = new Lottos(lottoTest);
 
         //then
-        assertThat(lottos.getLottos()).hasSize(2);
-        assertThat(lottos.getLottos().get(0)).isEqualTo(lotto1);
+        assertThat(lottos.getLottosSize()).isEqualTo(2);
+
+        assertThat(lottos.toString())
+                .contains("[1, 2, 3, 4, 5, 6]")
+                .contains("[1, 2, 3, 4, 5, 7]");
     }
 }

@@ -1,7 +1,6 @@
 package lotto.view;
 
 import java.util.Map;
-import lotto.domain.Lotto;
 import lotto.domain.Lottos;
 import lotto.domain.Rank;
 import lotto.utils.Messages;
@@ -21,9 +20,7 @@ public class OutputView {
     }
 
     public static void printLottos(Lottos lottos) {
-        for (Lotto lotto : lottos.getLottos()) {
-            System.out.println(lotto.toString());
-        }
+        System.out.println(lottos.toString());
     }
 
     public static void printBonusNumber() {

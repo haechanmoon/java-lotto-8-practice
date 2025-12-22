@@ -13,6 +13,7 @@ public enum Rank {
     private final boolean matchBonus;
     private final int winningMoney;
 
+
     Rank(int countOfMatch, boolean matchBonus, int winningMoney) {
         this.countOfMatch = countOfMatch;
         this.matchBonus = matchBonus;
