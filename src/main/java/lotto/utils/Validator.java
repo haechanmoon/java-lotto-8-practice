@@ -18,4 +18,10 @@ public class Validator {
             throw new IllegalArgumentException(Messages.ERROR_IS_NOT_UNIT);
         }
     }
+
+    public static void validateNumRange(String input) {
+        if (Integer.parseInt(input) < 1 || Integer.parseInt(input) > 45) {
+            throw new IllegalArgumentException(Messages.ERROR_RANGE_OUT);
+        }
+    }
 }
