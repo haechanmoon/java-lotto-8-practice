@@ -30,4 +30,10 @@ public class Lotto {
         return this.numbers.contains(bonus);
     }
 
+    @Override
+    public String toString() {
+        return numbers.toString();
+    }
+
+
 }
