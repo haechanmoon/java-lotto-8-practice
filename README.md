@@ -8,7 +8,7 @@
 - [x] 당첨번호와 비교가능한 `contains()`메서드 생성
 - [ ] 로또번호들 오름차순 정렬
 - [x] 로또번호들 출력하는 `toString()`생성
-- [ ] `Lotto`들 생성하는 `LottoMachine`생성
+- [x] `Lotto`들 생성하는 `LottoMachine`생성
 - [ ] 당첨번호,보너스 번호 관리 `WinningNumbers` 생성
 - [ ] 로또 번호 출력 구현
 - [ ] 로또 번호와 당첨번호/보너스번호 계산 로직 구현
