@@ -41,5 +41,8 @@ public enum Rank {
         return this.matchBonus == matchBonus;
     }
 
+    public int getWinPrize() {
+        return winPrize;
+    }
 
 }
