@@ -9,17 +9,17 @@ public enum Rank {
     SECOND(5, true, 20000000),
     FIRST(6, false, 200000000);
 
-    private final int matchNum;
+    private final int matchCount;
     private final boolean matchBonus;
     private final int winPrize;
 
     Rank(int matchNum, boolean matchBonus, int winPrize) {
-        this.matchNum = matchNum;
+        this.matchCount = matchNum;
         this.matchBonus = matchBonus;
         this.winPrize = winPrize;
     }
 
-    public Rank valueOf(int matchCount, boolean bonus) {
+    public static Rank valueOf(int matchCount, boolean bonus) {
         if (matchCount < 3) {
             return MISS;
         }
@@ -32,7 +32,7 @@ public enum Rank {
     }
 
     private boolean match(int matchNum, boolean matchBonus) {
-        if (this.matchNum != matchNum) {
+        if (this.matchCount != matchNum) {
             return false;
         }
         if (matchNum != 5) {
@@ -43,6 +43,10 @@ public enum Rank {
 
     public int getWinPrize() {
         return winPrize;
+    }
+
+    public int getMatchCount() {
+        return matchCount;
     }
 
 }
