@@ -1,10 +1,10 @@
 package lotto.service;
 
-import camp.nextstep.edu.missionutils.Randoms;
 import java.util.ArrayList;
 import java.util.EnumMap;
 import java.util.List;
 import java.util.Map;
+import java.util.function.Supplier;
 import lotto.domain.Lotto;
 import lotto.domain.Lottos;
 import lotto.domain.Rank;
@@ -20,18 +20,10 @@ public class LottoService {
         return money / 1000;
     }
 
-    private List<Integer> generateRandom() {
-        return Randoms.pickUniqueNumbersInRange(1, 45, 6);
-    }
-
-    private Lotto generateLotto() {
-        return new Lotto(generateRandom());
-    }
-
-    public Lottos generateLottos(int lottoCount) {
+    public Lottos generateLottos(int lottoCount, Supplier<List<Integer>> numberGenerator) {
         List<Lotto> lottos = new ArrayList<>();
         for (int i = 0; i < lottoCount; i++) {
-            lottos.add(generateLotto());
+            lottos.add(new Lotto(numberGenerator.get()));
         }
         return new Lottos(lottos);
     }

@@ -18,7 +18,7 @@ public class OutputView {
     }
 
     public static void requestWinningNumbers() {
-        System.out.println(NEXT_LINE + Messages.REQUEST_WIN_NUMBER);
+        System.out.println(Messages.REQUEST_WIN_NUMBER);
     }
 
     public static void requestBonusNumber() {

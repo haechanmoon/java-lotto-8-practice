@@ -5,6 +5,7 @@ import lotto.domain.WinningNumbers;
 import lotto.service.LottoService;
 import lotto.view.InputView;
 import lotto.view.OutputView;
+import camp.nextstep.edu.missionutils.Randoms;
 
 public class LottoGame {
 
@@ -49,7 +50,8 @@ public class LottoGame {
 
     private Lottos buyLottos(int money) {
         LottoService service = new LottoService();
-        Lottos lottos = service.generateLottos(service.lottoCount(money));
+        Lottos lottos = service.generateLottos(service.lottoCount(money),
+                () -> Randoms.pickUniqueNumbersInRange(1, 45, 6));
         OutputView.printLottos(service.printLotto(lottos), service.lottoCount(money));
         return lottos;
     }
