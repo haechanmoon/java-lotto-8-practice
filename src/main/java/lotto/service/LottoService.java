@@ -63,7 +63,7 @@ public class LottoService {
         for (Rank rank : Rank.values()) {
             totalPrize += rank.getWinPrize() * result.get(rank);
         }
-        return totalPrize / money;
+        return (totalPrize / money) * 100;
     }
 
 }

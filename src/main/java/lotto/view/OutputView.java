@@ -37,7 +37,7 @@ public class OutputView {
             if (rank == Rank.SECOND) {
                 resultBoard.append(", 보너스 볼 일치");
             }
-            System.out.printf("%s (%,d) - %d개%n", resultBoard, rank.getWinPrize(), count);
+            System.out.printf("%s (%,d원) - %d개%n", resultBoard, rank.getWinPrize(), count);
         }
     }
 
