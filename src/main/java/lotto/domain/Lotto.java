@@ -27,7 +27,7 @@ public class Lotto {
         }
     }
 
-    public int containsWinning(WinningNumbers winNum) {
+    public int containWinning(WinningNumbers winNum) {
         int count = 0;
         for (Integer num : numbers) {
             if (winNum.containNum(num)) {
@@ -37,7 +37,7 @@ public class Lotto {
         return count;
     }
 
-    public boolean containsBonus(int bonus) {
+    public boolean containBonus(int bonus) {
         return this.numbers.contains(bonus);
     }
 
